@@ -16,15 +16,21 @@ import {
   Star,
   Home,
   RotateCcw,
-  Map as MapIcon,
-  Warehouse,
-  Target,
+  MapPinned,
+  Wrench,
+  ClipboardCheck,
   Trophy,
-  Gift,
+  CalendarDays,
   UserRound,
   Coins,
   Gem,
-  Ship,
+  ShipWheel,
+  Gauge,
+  Zap,
+  Anchor,
+  Sparkles,
+  Medal,
+  LifeBuoy,
 } from "lucide-react";
 import { race, bays, paints, type Hud } from "./race";
 const initial = {
@@ -46,10 +52,14 @@ const initial = {
 };
 const labels = ["Map", "Garage", "Missions", "Leaderboard", "Daily Gift"];
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
-const iconSet = [MapIcon, Warehouse, Target, Trophy, Gift, UserRound, Coins, Gem, Ship];
+const iconSet = [
+  MapPinned, Wrench, ClipboardCheck, Trophy, CalendarDays,
+  UserRound, Coins, Gem, ShipWheel, Gauge, Zap, Anchor,
+  Sparkles, Medal, LifeBuoy,
+];
 function Icon({ i }: { i: number }) {
-  const Glyph = iconSet[i] ?? Ship;
-  return <Glyph aria-hidden="true" className="icon" strokeWidth={2.15} />;
+  const Glyph = iconSet[i] ?? ShipWheel;
+  return <Glyph aria-hidden="true" className={`icon icon-${i}`} strokeWidth={1.85} />;
 }
 function Stars({ n }: { n: number }) {
   return (
