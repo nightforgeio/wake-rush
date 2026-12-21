@@ -94,35 +94,67 @@ export function race(
   const path = (s: number) =>
     (7 + level * 0.046) * Math.sin(s / (36 - level * 0.08) + level) +
     4 * Math.cos(s / 19 + level * 3);
-  const sea = mesh(
-    scene,
-    [
-      0x04add5, 0x09cbc2, 0x2180ae, 0x00a297, 0x4096cc, 0x087dbc, 0x219bdd,
-      0x375690, 0x343888, 0x00bfd1,
-    ][world],
-    0,
-    -0.55,
-    0,
-    500,
-    1,
-    400,
-  );
+  // Low-poly-free animated water plane with real material response.
+  const seaGeo = new T.PlaneGeometry(240, 320, 42, 58);
+  seaGeo.rotateX(-Math.PI / 2);
+  const seaBase = seaGeo.attributes.position.array.slice();
+  const seaMat = new T.MeshPhysicalMaterial({
+    color: [0x04add5, 0x09cbc2, 0x2180ae, 0x00a297, 0x4096cc, 0x087dbc, 0x219bdd, 0x375690, 0x343888, 0x00bfd1][world],
+    roughness: 0.24, metalness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.18,
+  });
+  const sea = new T.Mesh(seaGeo, seaMat);
+  sea.position.set(0, -0.55, 0);
+  scene.add(sea);
   const boat = new T.Group();
   scene.add(boat);
   const color = paints[paint];
-  for (let i = 0; i < 10; i++) {
-    let w = 2.35 - Math.pow(i / 10, 3) * 2.1;
-    mesh(boat, 0x14253c, 0, 0.12, 1.7 - i * 0.49, w, 0.52, 0.52);
-    mesh(boat, 0xffffff, 0, 0.42, 1.7 - i * 0.49, w + 0.07, 0.22, 0.52);
-    mesh(boat, color, 0, 0.64 + i * 0.018, 1.7 - i * 0.49, w, 0.3, 0.52);
+  // Purpose-built tapered speedboat hull: one continuous silhouette, not stacked blocks.
+  const hullSections = [
+    { z: 2.55, w: 0.76, top: 0.43, bottom: -0.12 },
+    { z: 1.85, w: 1.02, top: 0.48, bottom: -0.34 },
+    { z: 0.65, w: 1.12, top: 0.42, bottom: -0.43 },
+    { z: -0.8, w: 0.94, top: 0.36, bottom: -0.34 },
+    { z: -2.05, w: 0.53, top: 0.29, bottom: -0.12 },
+    { z: -2.8, w: 0.045, top: 0.23, bottom: 0.12 },
+  ];
+  const hullPoints = [
+    [-1, 0.92], [-0.82, -0.72], [0, -1], [0.82, -0.72], [1, 0.92], [0, 1],
+  ];
+  const hullVertices: number[] = [];
+  for (const section of hullSections) {
+    for (const [wx, hy] of hullPoints) {
+      hullVertices.push(wx * section.w, hy < 0 ? section.bottom + (hy + 1) * 0.08 : section.top + (hy - 0.92) * 0.06, section.z);
+    }
   }
-  mesh(boat, 0x103155, 0, 0.94, 0, 1.6, 0.87, 2, rock);
-  mesh(boat, color, 0, 1.24, 0.13, 1.04, 0.15, 1.1);
+  const hullIndices: number[] = [];
+  for (let r = 0; r < hullSections.length - 1; r++) {
+    for (let j = 0; j < 6; j++) {
+      const a = r * 6 + j, b = r * 6 + (j + 1) % 6;
+      const c = (r + 1) * 6 + j, d = (r + 1) * 6 + (j + 1) % 6;
+      hullIndices.push(a, c, b, b, c, d);
+    }
+  }
+  const hullGeo = new T.BufferGeometry();
+  hullGeo.setAttribute("position", new T.Float32BufferAttribute(hullVertices, 3));
+  hullGeo.setIndex(hullIndices);
+  hullGeo.computeVertexNormals();
+  const hull = new T.Mesh(hullGeo, new T.MeshStandardMaterial({ color: 0x14283e, roughness: 0.3, metalness: 0.42 }));
+  boat.add(hull);
+  // Coloured deck, raised bow trim, cockpit and padded seat.
+  mesh(boat, color, 0, 0.47, 0.12, 1.72, 0.12, 2.55);
+  mesh(boat, 0x0a1728, 0, 0.59, 0.82, 1.08, 0.16, 0.9, rock);
+  mesh(boat, 0x162b42, 0, 0.72, 0.72, 0.68, 0.28, 0.58);
+  mesh(boat, 0x080f1c, 0, 0.83, 0.52, 0.55, 0.1, 0.35);
+  mesh(boat, color, 0, 0.39, -1.72, 0.88, 0.08, 1.1);
   for (const side of [-1, 1]) {
-    mesh(boat, 0x233247, side * 0.64, 0.49, 2, 0.52, 0.99, 0.72);
-    mesh(boat, color, side * 0.64, 1, 2, 0.55, 0.14, 0.75);
-    mesh(boat, 0xffffff, side * 0.92, 0.82, 0.37, 0.12, 0.06, 2.7);
+    mesh(boat, 0xd8f4ff, side * 0.82, 0.47, -0.15, 0.055, 0.045, 2.5);
+    mesh(boat, 0x101d2c, side * 0.78, 0.22, 1.75, 0.12, 0.18, 0.48);
+    const lamp = mesh(boat, 0xfff0b0, side * 0.56, 0.48, -2.35, 0.16, 0.07, 0.12);
+    lamp.material = new T.MeshBasicMaterial({ color: 0xffe9a6 });
   }
+  const windshield = mesh(boat, 0x6bdcff, 0, 0.86, 0.22, 0.92, 0.035, 0.42);
+  windshield.material = new T.MeshPhysicalMaterial({ color: 0x55c9ed, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.62, clearcoat: 1 });
+  windshield.rotation.x = -0.18;
   const spray = Array.from({ length: 65 }, () =>
     mesh(boat, 0xffffff, 0, 0, 0, 0.3, 0.2, 0.7, rock),
   );
@@ -324,6 +356,13 @@ export function race(
     boat.position.set(x, 0.07 * Math.sin(t * 8), -s);
     boat.rotation.set(0.03 + speed * 0.002, -steer * 0.3, -steer * 0.19);
     sea.position.z = -s;
+    const waterPositions = seaGeo.attributes.position as T.BufferAttribute;
+    for (let i = 0; i < waterPositions.count; i++) {
+      const bx = seaBase[i * 3], by = seaBase[i * 3 + 1];
+      waterPositions.array[i * 3 + 2] = Math.sin(bx * 0.075 + t * 1.8) * 0.045 + Math.cos(by * 0.055 - t * 1.35) * 0.035;
+    }
+    waterPositions.needsUpdate = true;
+    seaGeo.computeVertexNormals();
     spray.forEach((m, i) => {
       const k = ((t + 4) * 2 + i * 0.031) % 1;
       m.position.set(
@@ -373,7 +412,8 @@ export function race(
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       mats.forEach((m) => m.dispose());
-      [box, rock, disc, cone].forEach((g) => g.dispose());
+      [box, rock, disc, cone, hullGeo, seaGeo].forEach((g) => g.dispose());
+      seaMat.dispose();
       renderer.dispose();
     },
   };
