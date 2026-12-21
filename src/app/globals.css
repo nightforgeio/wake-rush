@@ -56,20 +56,40 @@ svg {
   overflow: hidden;
   user-select: none;
   background:
-    linear-gradient(transparent 70%, #00224866),
-    url(/harbor.jpg) center/100% 100% no-repeat;
+    radial-gradient(ellipse at 78% 18%, #fff4cf88 0, #fff4cf00 25%),
+    linear-gradient(180deg, #9bd3df 0%, #d9e4d5 35%, #9dbeb2 43%, #126b7d 44%, #073b57 100%);
+  isolation: isolate;
   --u: min(1vw, 1.85vh);
   --navy: #052858;
   --edge: #061e45;
 }
+
+.game::before,
+.game::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.game::before {
+  top: 43%;
+  background:
+    repeating-linear-gradient(174deg, transparent 0 28px, #d7f4e91c 29px 31px, transparent 32px 54px),
+    linear-gradient(180deg, #3ba0a0 0%, #0d6175 48%, #06334f 100%);
+  opacity: .9;
+}
+.game::after {
+  background:
+    linear-gradient(180deg, transparent 0 42%, #e8f5e044 42.2%, transparent 43%),
+    radial-gradient(ellipse at 50% 48%, #f5e7bf22 0, transparent 38%);
+}
 .icon {
   display: inline-block;
-  width: 3em;
-  aspect-ratio: 1;
-  background: url(/icons.webp) no-repeat;
-  background-size: 300%;
-  filter: drop-shadow(0 3px 1px #00194580);
-  flex-shrink: 0;
+  width: 1.2em;
+  height: 1.2em;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 2px #001b2b55);
 }
 header,
 .wallet,
@@ -204,6 +224,7 @@ header {
 }
 .hero {
   position: absolute;
+  z-index: 1;
   top: 18%;
   left: 4.7%;
   width: calc(var(--u) * 34);
@@ -290,6 +311,7 @@ h1 span + span:after {
 }
 nav {
   position: absolute;
+  z-index: 1;
   bottom: 4.8%;
   left: 50%;
   transform: translateX(-50%);
@@ -586,8 +608,8 @@ progress {
 @media (max-aspect-ratio: 4/5) {
   .game {
     background:
-      linear-gradient(transparent 72%, #00204a77),
-      url(/phone.jpg) center/100% 100%;
+      radial-gradient(ellipse at 50% 12%, #fff4d977 0, #fff4d900 27%),
+      linear-gradient(180deg, #9bd3df 0%, #d9e4d5 35%, #9dbeb2 43%, #126b7d 44%, #073b57 100%);
     --u: min(1.68vw, 0.87vh);
   }
   header {
