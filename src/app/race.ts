@@ -150,10 +150,15 @@ export function race(
     mesh(boat, 0xd8f4ff, side * 0.82, 0.47, -0.15, 0.055, 0.045, 2.5);
     mesh(boat, 0x101d2c, side * 0.78, 0.22, 1.75, 0.12, 0.18, 0.48);
     const lamp = mesh(boat, 0xfff0b0, side * 0.56, 0.48, -2.35, 0.16, 0.07, 0.12);
-    lamp.material = new T.MeshBasicMaterial({ color: 0xffe9a6 });
+    lamp.material.emissive.set(0xffe9a6);
+    lamp.material.emissiveIntensity = 1.6;
   }
   const windshield = mesh(boat, 0x6bdcff, 0, 0.86, 0.22, 0.92, 0.035, 0.42);
-  windshield.material = new T.MeshPhysicalMaterial({ color: 0x55c9ed, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.62, clearcoat: 1 });
+  windshield.material.color.set(0x55c9ed);
+  windshield.material.roughness = 0.12;
+  windshield.material.metalness = 0.2;
+  windshield.material.transparent = true;
+  windshield.material.opacity = 0.62;
   windshield.rotation.x = -0.18;
   // Premium cockpit details and a proper outboard motor silhouette.
   const trimMat = new T.MeshStandardMaterial({ color: 0xd9f3ff, metalness: 0.72, roughness: 0.24 });
