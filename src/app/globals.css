@@ -89,8 +89,28 @@ svg {
   width: 1.2em;
   height: 1.2em;
   flex: 0 0 auto;
-  filter: drop-shadow(0 2px 2px #001b2b55);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px #001b2b77);
 }
+nav .icon {
+  width: 48%;
+  height: 48%;
+  bottom: 31%;
+  padding: 0.12em;
+  border: 1px solid #a8eaff;
+  border-radius: 30%;
+  color: #e8fbff;
+  background: linear-gradient(145deg, #64c9f2, #1264ad 68%, #07366f);
+  box-shadow: 0 3px 0 #031d43, 0 0 12px #55c9ff55, inset 0 1px #ffffffaa;
+}
+nav button:nth-child(2) .icon { color: #ffe6ad; background: linear-gradient(145deg,#f4a64e,#a34a20); }
+nav button:nth-child(3) .icon { color: #c9ffe0; background: linear-gradient(145deg,#50d6a2,#087b73); }
+nav button:nth-child(4) .icon { color: #fff0a7; background: linear-gradient(145deg,#ffd75d,#b56a0b); }
+nav button:nth-child(5) .icon { color: #ffe2f2; background: linear-gradient(145deg,#f18ac7,#943d9c); }
+.wallet .icon { color: #ffe66d; }
+.wallet button:nth-child(2) .icon { color: #9beaff; }
+.avatar .icon { color: #ffffff; filter: drop-shadow(0 2px 2px #00315f); }
 header,
 .wallet,
 .hud,
