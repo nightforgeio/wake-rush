@@ -117,7 +117,7 @@ export function race(
     { z: -2.05, w: 0.53, top: 0.29, bottom: -0.12 },
     { z: -2.8, w: 0.045, top: 0.23, bottom: 0.12 },
   ];
-  const hullPoints = [
+  const hullPoints: [number, number][] = [
     [-1, 0.92], [-0.82, -0.72], [0, -1], [0.82, -0.72], [1, 0.92], [0, 1],
   ];
   const hullVertices: number[] = [];
@@ -155,6 +155,58 @@ export function race(
   const windshield = mesh(boat, 0x6bdcff, 0, 0.86, 0.22, 0.92, 0.035, 0.42);
   windshield.material = new T.MeshPhysicalMaterial({ color: 0x55c9ed, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.62, clearcoat: 1 });
   windshield.rotation.x = -0.18;
+  // Premium cockpit details and a proper outboard motor silhouette.
+  const trimMat = new T.MeshStandardMaterial({ color: 0xd9f3ff, metalness: 0.72, roughness: 0.24 });
+  const darkMat = new T.MeshStandardMaterial({ color: 0x071321, metalness: 0.28, roughness: 0.48 });
+  const accentMat = new T.MeshStandardMaterial({ color, metalness: 0.42, roughness: 0.26 });
+  const railGeometries: T.BufferGeometry[] = [];
+  for (const side of [-1, 1]) {
+    const railCurve = new T.CatmullRomCurve3([
+      new T.Vector3(side * 0.9, 0.52, 1.7),
+      new T.Vector3(side * 1.04, 0.54, 0.85),
+      new T.Vector3(side * 1.08, 0.5, -0.25),
+      new T.Vector3(side * 0.92, 0.47, -1.35),
+      new T.Vector3(side * 0.55, 0.39, -2.35),
+    ]);
+    const railGeo = new T.TubeGeometry(railCurve, 18, 0.035, 6, false);
+    railGeometries.push(railGeo);
+    boat.add(new T.Mesh(railGeo, trimMat));
+    // Sculpted side racing stripe.
+    const stripeCurve = new T.CatmullRomCurve3([
+      new T.Vector3(side * 0.98, 0.05, 1.65),
+      new T.Vector3(side * 1.08, 0.02, 0.65),
+      new T.Vector3(side * 0.98, 0.01, -0.55),
+      new T.Vector3(side * 0.68, 0.08, -1.95),
+      new T.Vector3(side * 0.18, 0.16, -2.68),
+    ]);
+    const stripeGeo = new T.TubeGeometry(stripeCurve, 20, 0.055, 6, false);
+    railGeometries.push(stripeGeo);
+    boat.add(new T.Mesh(stripeGeo, accentMat));
+  }
+  // Deep bucket seat, dashboard and steering wheel.
+  mesh(boat, 0x071728, 0, 0.79, 1.03, 0.76, 0.19, 0.56, rock);
+  mesh(boat, 0x18344b, 0, 0.95, 1.22, 0.68, 0.32, 0.16, rock);
+  mesh(boat, 0x0a1b2d, 0, 0.88, -0.16, 0.82, 0.24, 0.26, rock);
+  const wheel = new T.Mesh(new T.TorusGeometry(0.19, 0.035, 8, 20), trimMat);
+  wheel.position.set(0, 1.08, -0.22);
+  wheel.rotation.x = 0.55;
+  boat.add(wheel);
+  // Rear-mounted outboard: cowling, lower leg, skeg and animated propeller.
+  mesh(boat, 0x101d2c, 0, 0.47, 2.46, 0.72, 0.72, 0.58, rock);
+  mesh(boat, color, 0, 0.55, 2.5, 0.63, 0.56, 0.48, rock);
+  mesh(boat, 0x0a1422, 0, 0.02, 2.62, 0.22, 0.76, 0.22);
+  mesh(boat, 0x8199a8, 0, -0.34, 2.76, 0.1, 0.42, 0.1);
+  const propeller = new T.Group();
+  propeller.position.set(0, -0.48, 2.82);
+  boat.add(propeller);
+  for (let blade = 0; blade < 3; blade++) {
+    const fin = mesh(propeller, 0xaec5d4, 0, 0.22, 0, 0.13, 0.28, 0.055, rock);
+    fin.rotation.z = blade * ((Math.PI * 2) / 3);
+  }
+  const propHub = mesh(propeller, 0xd7e8f2, 0, 0, 0, 0.13, 0.13, 0.16, disc);
+  propHub.rotation.x = Math.PI / 2;
+  const wakeNozzle = mesh(boat, 0x263e51, 0, -0.12, 2.86, 0.18, 0.12, 0.34);
+  wakeNozzle.rotation.x = 0.18;
   const spray = Array.from({ length: 65 }, () =>
     mesh(boat, 0xffffff, 0, 0, 0, 0.3, 0.2, 0.7, rock),
   );
@@ -355,6 +407,7 @@ export function race(
     }
     boat.position.set(x, 0.07 * Math.sin(t * 8), -s);
     boat.rotation.set(0.03 + speed * 0.002, -steer * 0.3, -steer * 0.19);
+    propeller.rotation.z += dt * (5 + speed * 1.4);
     sea.position.z = -s;
     const waterPositions = seaGeo.attributes.position as T.BufferAttribute;
     for (let i = 0; i < waterPositions.count; i++) {
@@ -412,8 +465,11 @@ export function race(
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       mats.forEach((m) => m.dispose());
-      [box, rock, disc, cone, hullGeo, seaGeo].forEach((g) => g.dispose());
+      [box, rock, disc, cone, hullGeo, seaGeo, ...railGeometries].forEach((g) => g.dispose());
       seaMat.dispose();
+      trimMat.dispose();
+      darkMat.dispose();
+      accentMat.dispose();
       renderer.dispose();
     },
   };
