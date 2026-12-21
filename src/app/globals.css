@@ -1,0 +1,677 @@
+@import "@fontsource/archivo-black";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: white;
+  background: #051f47;
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 800;
+}
+button,
+input,
+a {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    filter 0.15s,
+    scale 0.15s;
+}
+button:hover:not(:disabled),
+a:hover {
+  filter: brightness(1.15);
+  scale: 1.035;
+}
+button:active:not(:disabled) {
+  scale: 0.96;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.57;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid yellow;
+}
+svg {
+  flex-shrink: 0;
+}
+.game {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  background:
+    linear-gradient(transparent 70%, #00224866),
+    url(/harbor.jpg) center/100% 100% no-repeat;
+  --u: min(1vw, 1.85vh);
+  --navy: #052858;
+  --edge: #061e45;
+}
+.icon {
+  display: inline-block;
+  width: 3em;
+  aspect-ratio: 1;
+  background: url(/icons.webp) no-repeat;
+  background-size: 300%;
+  filter: drop-shadow(0 3px 1px #00194580);
+  flex-shrink: 0;
+}
+header,
+.wallet,
+.hud,
+.steer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  position: absolute;
+  inset: 3.5% 3.2% auto;
+  z-index: 1;
+  font-size: clamp(16px, 1.6vw, 26px);
+}
+.profile,
+.wallet button,
+.course,
+.hud > *,
+.steer > * {
+  background: linear-gradient(#103c76, #062350);
+  border: 2px solid #429ada;
+  border-radius: 1em;
+  box-shadow:
+    0 3px 0 #041938,
+    0 5px 7px #02205044,
+    inset 0 1px #6194be;
+  text-shadow: 0 2px #001532;
+}
+.profile {
+  height: 2.95em;
+  padding: 0 0.8em 0 0.18em;
+  gap: 0.64em;
+  text-align: left;
+  line-height: 1.13;
+  font-family: "Racing Sans One";
+  font-weight: 400;
+}
+.profile > span:last-child {
+  min-width: 6em;
+  max-width: 8em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.avatar {
+  width: 3.2em;
+  height: 3.2em;
+  position: relative;
+  border-radius: 50%;
+  background: linear-gradient(#3fdafa, #008de9);
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px #07366b;
+}
+.avatar .icon {
+  width: 116%;
+  margin: -9%;
+}
+.avatar b {
+  position: absolute;
+  bottom: -0.42em;
+  right: -0.36em;
+  background: #1266c3;
+  border: 2px solid #91ecff;
+  box-shadow: 0 2px #031c3b;
+  font-size: 0.78em;
+  line-height: 1.45;
+  width: 1.73em;
+  text-align: center;
+  border-radius: 42%;
+}
+.profile small {
+  display: block;
+  margin-top: 0.34em;
+  border-radius: 1em;
+  font: 800 0.48em/1.35 "Nunito Sans";
+  text-align: center;
+  position: relative;
+  background: #00173d;
+  border: 1px solid #4077ae;
+  isolation: isolate;
+}
+.profile em {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #05ccff;
+  z-index: -1;
+  border-radius: 1em;
+}
+.wallet {
+  gap: 1.65em;
+}
+.wallet button {
+  position: relative;
+  height: 2em;
+  width: 6.6em;
+  font-family: "Racing Sans One";
+  font-weight: 400;
+}
+.wallet .icon {
+  position: absolute;
+  width: 2.65em;
+  left: -0.77em;
+}
+.wallet span {
+  position: absolute;
+  right: 0.18em;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#b6f944, #47bf12);
+  border-radius: 0.42em;
+  width: 1.36em;
+  height: 1.36em;
+  border: 1px solid #d2ff8a;
+  box-shadow: 0 2px #206e10;
+}
+.wallet svg {
+  width: 1em;
+  filter: drop-shadow(0 2px 0 #13500977);
+}
+.wallet .gear {
+  width: 2.56em;
+  height: 2.56em;
+  border-radius: 0.72em;
+  margin-left: -0.7em;
+  background: linear-gradient(#338ded, #0b479e);
+  border-color: #77d7ff;
+}
+.gear svg {
+  width: 2em;
+  height: 2em;
+}
+.hero {
+  position: absolute;
+  top: 18%;
+  left: 4.7%;
+  width: calc(var(--u) * 34);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.hero h1 {
+  font: 400 calc(var(--u) * 9.45)/0.82 "Archivo Black";
+  letter-spacing: -0.075em;
+  transform: rotate(-7deg) skewX(-14deg) scaleY(1.14);
+  margin: 0.22em 0 0.46em;
+  color: #042757;
+  filter: drop-shadow(0 0.05em #021737) drop-shadow(0 0.04em 0.01em #001b4d66);
+}
+h1 span {
+  display: block;
+  position: relative;
+  -webkit-text-stroke: 0.105em #052656;
+  text-shadow: 0 0.06em #072149;
+}
+h1 span:before,
+h1 span:after {
+  content: attr(data-title);
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+h1 span:before {
+  color: #539ae1;
+  transform: translateY(0.043em);
+}
+h1 span:after {
+  background: linear-gradient(white 45%, #bdeaff 95%);
+  background-clip: text;
+  color: transparent;
+}
+h1 span + span {
+  margin-left: -0.05em;
+}
+h1 span + span:before {
+  color: #ea5a00;
+}
+h1 span + span:after {
+  background-image: linear-gradient(#fffca8 4%, #ffdc16 28%, #ffb408 83%);
+}
+.play,
+.primary {
+  border: calc(var(--u) * 0.29) solid #062453;
+  border-radius: 0.45em;
+  box-shadow:
+    inset 0 0.09em #fffca1,
+    inset 0 -0.11em #f38a04,
+    0 0.085em #061f44,
+    0 0.16em 0.16em #00183b55;
+  background: linear-gradient(#ffec3b, #ffb508);
+  font: italic 900 calc(var(--u) * 4.15)/1 "Barlow Condensed";
+  width: 5.22em;
+  height: 1.55em;
+  transform: skew(-8deg);
+  gap: 0.25em;
+  letter-spacing: 0.02em;
+  color: #082952;
+  text-shadow: 0 0.04em #fff48d;
+}
+.play svg {
+  width: 0.78em;
+  height: 0.78em;
+  stroke: #082952;
+  filter: drop-shadow(0 2px #fff581);
+}
+.course {
+  font-size: calc(var(--u) * 1.29);
+  margin-top: 1em;
+  gap: 0.55em;
+  padding: 0.35em 1em;
+  border: 1px solid #5edcff;
+  box-shadow: 0 2px #00275a;
+  background: #002756eb;
+}
+.course span {
+  color: #57dfff;
+}
+nav {
+  position: absolute;
+  bottom: 4.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(var(--u) * 1.4);
+}
+nav button {
+  width: calc(var(--u) * 11.5);
+  height: calc(var(--u) * 7.35);
+  position: relative;
+  align-items: flex-end;
+  padding-bottom: 0.33em;
+  border: 2px solid #62bbf6;
+  border-radius: 0.72em;
+  background: linear-gradient(#2569af 0%, #0e488d 46%, #082f69 47%, #062859);
+  box-shadow:
+    0 0 0 3px #042550,
+    0 6px #031b40,
+    0 10px 14px #00193699,
+    inset 0 2px #91d5ff66;
+  text-transform: uppercase;
+  font: italic 900 calc(var(--u) * 1.69)/1 "Barlow Condensed";
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px #021839;
+}
+nav .icon {
+  position: absolute;
+  width: 67%;
+  bottom: 25%;
+  transition: transform 0.22s;
+}
+nav button:hover .icon {
+  transform: translateY(-5%) rotate(-5deg);
+}
+nav b {
+  font: 900 italic 0.85em/1.3 "Barlow Condensed";
+  font-style: italic;
+  font-family: "Barlow Condensed";
+  font-weight: 900;
+  position: absolute;
+  right: -0.44em;
+  top: -0.54em;
+  background: linear-gradient(#ff6752, #ed1010);
+  border-radius: 50%;
+  width: 1.48em;
+  line-height: 1.28;
+  border: 2px solid white;
+  box-shadow: 0 2px 0 #082453;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  background: #001735a8;
+  backdrop-filter: blur(6px);
+}
+.modal {
+  position: relative;
+  width: min(92vw, 510px);
+  text-align: center;
+  background: linear-gradient(150deg, #11569d, #05214c);
+  border: 3px solid #62c9ff;
+  box-shadow:
+    0 6px #021737,
+    0 15px 50px #0006;
+  padding: 24px;
+  border-radius: 26px;
+  max-height: 92dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.close,
+.row button,
+.modal button.row,
+.grid button,
+.colors button,
+.modal a {
+  background: #0b3671;
+  border: 2px solid #3184c8;
+  border-radius: 13px;
+  padding: 9px;
+  box-shadow: 0 3px #031c43;
+  gap: 6px;
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 6px;
+}
+h2,
+h3,
+.guide h1 {
+  font: 400 38px/1 "Racing Sans One";
+  text-shadow: 0 3px #041736;
+  margin: 0 0 24px;
+}
+h3 {
+  font-size: 26px;
+  margin: 6px;
+}
+.row,
+.money,
+.colors {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 14px 0;
+  gap: 7px;
+}
+.row {
+  text-transform: capitalize;
+  text-align: left;
+}
+.row button {
+  flex-shrink: 0;
+}
+.modal a {
+  text-decoration: none;
+}
+.modal > .icon,
+form > .icon {
+  width: 120px;
+}
+.money,
+.colors {
+  justify-content: center;
+}
+.money .icon {
+  width: 38px;
+}
+.colors button {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+}
+.selected {
+  outline: 3px solid #ffe535;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+.grid button {
+  flex-direction: column;
+  padding: 10px 0;
+  font-size: 22px;
+}
+.stars {
+  display: inline-flex;
+}
+.stars svg {
+  width: 46px;
+  height: 46px;
+}
+.grid svg {
+  width: 13px;
+  height: 16px;
+}
+.primary {
+  width: auto;
+  padding: 12px 30px;
+  font-size: 26px;
+  height: auto;
+  border-width: 3px;
+  margin: 8px;
+}
+.toast {
+  position: sticky;
+  bottom: 0;
+  background: #041939;
+  padding: 10px;
+  border-radius: 15px;
+}
+input {
+  display: block;
+  width: 100%;
+  border: 1px solid #40abff;
+  padding: 12px;
+  border-radius: 10px;
+  background: #061d47;
+  margin: 8px 0;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hud,
+.steer {
+  position: absolute;
+  inset: 4% 4% auto;
+  gap: 12px;
+  font: 400 clamp(16px, 2vw, 30px) "Racing Sans One";
+}
+.hud > *,
+.steer > * {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hud .icon {
+  width: 1.6em;
+}
+progress {
+  width: 18vw;
+  accent-color: #ffda17;
+}
+.steer {
+  top: auto;
+  bottom: 6%;
+}
+.steer button {
+  width: clamp(68px, 10vw, 116px);
+  aspect-ratio: 1;
+  touch-action: none;
+  border-radius: 50%;
+  opacity: 0.87;
+}
+.steer svg {
+  width: 80%;
+  height: 80%;
+}
+.steer span {
+  order: 1;
+  display: block;
+  text-align: center;
+}
+.steer button + button {
+  order: 2;
+}
+.steer small {
+  font: 800 12px "Nunito Sans";
+}
+.signal {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  translate: -50%;
+  font: 400 8vmin "Racing Sans One";
+  text-shadow: 0 4px #072858;
+  color: #ffea33;
+}
+.guide {
+  padding: 5vw;
+  line-height: 1.65;
+}
+.guide article {
+  max-width: 780px;
+  margin: auto;
+}
+.guide h2,
+.guide h1 {
+  margin-top: 42px;
+  color: #ffda1b;
+}
+.guide aside {
+  margin-top: 160px;
+  text-align: center;
+}
+@media (max-aspect-ratio: 6/5) {
+  .game {
+    background-size:
+      100% 100%,
+      cover;
+    background-position:
+      center,
+      54% center;
+    --u: 1.16vw;
+  }
+  .hero {
+    top: 21%;
+  }
+  .wallet {
+    gap: 1.25em;
+  }
+  nav button {
+    height: 10vw;
+  }
+  nav .icon {
+    bottom: 31%;
+  }
+  header {
+    font-size: 1.9vw;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .game {
+    background:
+      linear-gradient(transparent 72%, #00204a77),
+      url(/phone.jpg) center/100% 100%;
+    --u: min(1.68vw, 0.87vh);
+  }
+  header {
+    font-size: clamp(11px, 2.9vw, 17px);
+    top: 3%;
+  }
+  .profile {
+    padding-right: 0.5em;
+  }
+  .profile > span:last-child {
+    min-width: 4.6em;
+    max-width: 5em;
+  }
+  .wallet {
+    gap: 1em;
+  }
+  .wallet button {
+    width: 5.8em;
+  }
+  .wallet .gear {
+    margin-left: -0.44em;
+  }
+  .hero {
+    top: 13%;
+    left: 5%;
+    width: 90%;
+    height: 70%;
+    justify-content: flex-start;
+  }
+  .hero h1 {
+    margin-bottom: auto;
+  }
+  .play {
+    font-size: calc(var(--u) * 5.6);
+  }
+  .course {
+    font-size: calc(var(--u) * 2);
+    margin-top: 0.62em;
+  }
+  nav {
+    bottom: 4%;
+    gap: 2vw;
+  }
+  nav button {
+    width: 17.3vw;
+    height: 16vw;
+    font-size: 2.85vw;
+    padding-bottom: 0.6em;
+  }
+  nav .icon {
+    width: 88%;
+    bottom: 28%;
+  }
+  .hud > * {
+    padding: 7px;
+    gap: 3px;
+  }
+  .steer span {
+    padding: 7px;
+  }
+  .modal {
+    padding: 24px 14px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .grid {
+    gap: 6px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  header {
+    font-size: 3.6vh;
+  }
+  .course {
+    margin-top: 0.7em;
+  }
+  .course svg {
+    height: 1em;
+  }
+  nav {
+    bottom: 5%;
+  }
+  .steer button {
+    width: 60px;
+  }
+}
